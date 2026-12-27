@@ -1,0 +1,23 @@
+{
+  "name": "BitMiner Platform",
+  "short_name": "BitMiner",
+  "description": "Autonomous cryptocurrency miner and base64 blab data conversion terminal",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0d1a",
+  "theme_color": "#12182d",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='38' fill='%2312182d'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='100' fill='%2300f2fe'>⚡</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='102' fill='%2312182d'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='270' fill='%2300f2fe'>⚡</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
