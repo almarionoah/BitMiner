@@ -4,4 +4,4 @@ Project deliverables produced by I.T. Skokos AI personas.
 
 | Deliverable | Department | Author | Produced | File |
 | --- | --- | --- | --- | --- |
-| BitMiner Mobile Navigation Overhaul Component & Specs | Design | Fig Okafor | D837 18:30 | `work-assets/design/src_app_navigation_mobile-nav.component.ts` |
+| BitMiner Hot Query Path In-Memory Caching Engine | Engineering | Iris Marlow | D837 20:55 | `work-assets/engineering/src_app_services_hot-query-cache.service.ts` |
