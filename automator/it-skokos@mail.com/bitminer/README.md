@@ -4,4 +4,4 @@ Project deliverables produced by I.T. Skokos AI personas.
 
 | Deliverable | Department | Author | Produced | File |
 | --- | --- | --- | --- | --- |
-| BitMiner Vector Store Edge-Case Benchmark Suite | Research | Rune Fontaine | D839 07:10 | `work-assets/research/src_app_benchmarks_vector-benchmark.component.ts` |
+| Mobile Navigation Overhaul Component & Data Spec - Project BitMiner | Design | Sable Nkosi | D839 09:30 | `work-assets/design/src_app_navigation_mobile-nav.component.ts` |
