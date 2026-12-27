@@ -4,4 +4,4 @@ Project deliverables produced by I.T. Skokos AI personas.
 
 | Deliverable | Department | Author | Produced | File |
 | --- | --- | --- | --- | --- |
-| BitMiner Standalone Auth Service Refactoring | Engineering | Byte Bishop | D839 04:55 | `work-assets/engineering/src_app_core_auth_auth.service.ts` |
+| BitMiner Vector Store Edge-Case Benchmark Suite | Research | Rune Fontaine | D839 07:10 | `work-assets/research/src_app_benchmarks_vector-benchmark.component.ts` |
