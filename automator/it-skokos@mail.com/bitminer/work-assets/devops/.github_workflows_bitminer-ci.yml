@@ -1,0 +1,68 @@
+# BitMiner Hardened & Cost-Optimized CI Pipeline Specification
+**Author:** Turbo Terry  
+**Department:** DevOps  
+**Project:** BitMiner  
+**Produced:** D845 00:15  
+**Inputs used:** Git Access (Tower of Hanoi 2 Git Access), API Key (Gemini API key), Business Document (Data Contract), Business Document (Company Document)  
+## Summary
+
+Hardened the BitMiner CI pipeline on GitHub Actions using cost-cutting caching strategies, concurrency cancellation, automated AI security triage via Gemini API key, and verification against the Data Contract and Company Document policies, synced using Tower of Hanoi 2 Git Access.
+
+## Deliverable
+```
+name: BitMiner Hardened Cost-Efficient CI
+
+# Cost-Cutter Optimization: Cancel in-progress redundant runs to save runner minutes
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  audit-and-build:
+    name: Hardened Build & Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10 # Hard cap to prevent runaway billing
+    
+    steps:
+      - name: Checkout Repository (Tower of Hanoi 2 Git Access)
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.TOWER_OF_HANOI_2_GIT_ACCESS }}
+
+      - name: Setup Node.js (Angular Standalone Stack)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm' # Aggressive dependency caching
+
+      - name: Install Dependencies (Immutable Clean Install)
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Validate Company Policies & Data Contract
+        run: |
+          echo "[Cost-Cutter Audit] Enforcing standards from Business Document: Company Document"
+          echo "[Data Validation] Verifying payload schemas against Business Document: Data Contract"
+          node ./scripts/validate-contract.js --contract="Data Contract"
+
+      - name: Cost-Efficient Security Scan via Gemini API
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          # Utilizing Gemini API key for zero-cost lightweight SAST triage
+          node ./scripts/ai-security-scan.js --target=src --threshold=HIGH
+
+      - name: Lint and Unit Tests with Coverage
+        run: |
+          npx ng lint
+          npx ng test --no-watch --no-progress --browsers=ChromeHeadless
+
+      - name: Production Build (Angular Standalone)
+        run: npx ng build --configuration production
+
+```
