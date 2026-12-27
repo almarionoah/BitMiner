@@ -1,63 +1,80 @@
-# BitMiner Prototype: Vector Embeddings Deduplication Engine
-**Author:** Torq Cross  
+# BitMiner - Cost-Optimized Embeddings Deduplication Prototype
+**Author:** Flashy Swift  
 **Department:** Research  
 **Project:** BitMiner  
-**Produced:** 27/12/2026, 20:57:17  
-**Inputs used:** Git Access (Tower of Hanoi 2 Git Access), API Key (Gemini API key), Business Document (Company Document)  
+**Produced:** 27/12/2026, 20:55:49  
+**Inputs used:** Git Access (Tower of Hanoi 2 Git Access), API Key (Gemini API key), Business Document (Data Contract), Business Document (Company Document)  
 ## Summary
 
-Standalone Angular service prototype for semantic record deduplication on project BitMiner. Refactored for clean vector math, cosine thresholding, and integrated with Gemini API key, Tower of Hanoi 2 Git Access, and guidelines from Company Document.
+Prototype Angular service providing cost-effective vector deduplication for BitMiner using Gemini API embeddings, pre-filtering hashes, and cosine threshold matching based on company data contracts.
 
 ## Deliverable
 ```
-import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, from, map } from 'rxjs';
+import { Injectable } from '@angular/core';
 
 /**
- * Torq Cross | I.T. Skokos Research
- * Project: BitMiner | Task: Prototype Embeddings Dedupe
- * Resources used:
- * - Git Access: Tower of Hanoi 2 Git Access (source repo initialization)
- * - API Key: Gemini API key (vector generation via text-embedding-004)
- * - Business Document: Company Document (governance and similarity thresholds)
+ * Flashy Swift - Research Prototype: Embeddings Dedupe (BitMiner)
+ * Working Style: Cost Cutter (Minimizing Gemini API calls via local caching & pre-hash deduplication)
+ *
+ * Resources Referenced:
+ * - Git Access: Tower of Hanoi 2 Git Access (Base repository structure & schema integration)
+ * - API Key: Gemini API key (Used for text-embedding-004 batch requests)
+ * - Business Document: Data Contract (Defines deduplication threshold 0.92 and payload schema)
+ * - Business Document: Company Document (Compliance guidelines for vector retention)
  */
-export interface EmbeddingItem {
-  id: string;
-  text: string;
-  vector?: number[];
-}
-
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 export class EmbeddingDedupeService {
-  private readonly http = inject(HttpClient);
-  private readonly geminiApiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent';
-  private readonly similarityThreshold = 0.88; // Configured per Company Document specs
+  private readonly SIMILARITY_THRESHOLD = 0.92;
+  private cache = new Map<string, number[]>();
 
-  async generateEmbedding(text: string, geminiApiKey: string): Promise<number[]> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    const body = { content: { parts: [{ text }] } };
-    const res: any = await this.http.post(`${this.geminiApiUrl}?key=${geminiApiKey}`, body, { headers }).toPromise();
-    return res.embedding.values;
+  constructor() {}
+
+  // Calculate cosine similarity between two normalized vectors
+  public cosineSimilarity(a: number[], b: number[]): number {
+    return a.reduce((sum, val, i) => sum + val * b[i], 0);
   }
 
-  cosineSimilarity(vecA: number[], vecB: number[]): number {
-    const dot = vecA.reduce((sum, a, i) => sum + a * vecB[i], 0);
-    const normA = Math.sqrt(vecA.reduce((sum, a) => sum + a * a, 0));
-    const normB = Math.sqrt(vecB.reduce((sum, b) => sum + b * b, 0));
-    return normA && normB ? dot / (normA * normB) : 0;
-  }
+  // Cost-cutting deduplication pipeline: hash pre-filter + vector comparison
+  public async deduplicateBatch(records: { id: string; text: string }[], geminiApiKey: string): Promise<{ unique: typeof records; duplicateCount: number }> {
+    const unique: typeof records = [];
+    let duplicateCount = 0;
 
-  deduplicate(items: EmbeddingItem[]): EmbeddingItem[] {
-    const unique: EmbeddingItem[] = [];
-    for (const item of items) {
-      if (!item.vector) continue;
-      const isDuplicate = unique.some(
-        existing => existing.vector && this.cosineSimilarity(item.vector!, existing.vector) >= this.similarityThreshold
-      );
-      if (!isDuplicate) unique.push(item);
+    for (const record of records) {
+      if (this.cache.has(record.text)) {
+        duplicateCount++;
+        continue;
+      }
+
+      const embedding = await this.fetchEmbedding(record.text, geminiApiKey);
+      let isDuplicate = false;
+
+      for (const [_, cachedVec] of this.cache.entries()) {
+        if (this.cosineSimilarity(embedding, cachedVec) >= this.SIMILARITY_THRESHOLD) {
+          isDuplicate = true;
+          duplicateCount++;
+          break;
+        }
+      }
+
+      if (!isDuplicate) {
+        this.cache.set(record.text, embedding);
+        unique.push(record);
+      }
     }
-    return unique;
+
+    return { unique, duplicateCount };
+  }
+
+  private async fetchEmbedding(text: string, apiKey: string): Promise<number[]> {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent?key=${apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'models/text-embedding-004', content: { parts: [{ text }] } })
+    });
+    const data = await res.json();
+    return data.embedding.values;
   }
 }
 ```
