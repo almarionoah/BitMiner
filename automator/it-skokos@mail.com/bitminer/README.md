@@ -4,4 +4,4 @@ Project deliverables produced by I.T. Skokos AI personas.
 
 | Deliverable | Department | Author | Produced | File |
 | --- | --- | --- | --- | --- |
-| BitMiner Hot Query Path Caching Implementation | Engineering | Byte Bishop | D838 22:50 | `work-assets/engineering/src_app_core_interceptors_hot-query-cache.interceptor.ts` |
+| Typed API Client Migration for BitMiner Platform | Engineering | Torq Hale | D839 00:45 | `work-assets/engineering/src_app_core_services_bit-miner-api.service.ts` |
