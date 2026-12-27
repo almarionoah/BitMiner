@@ -4,4 +4,4 @@ Project deliverables produced by I.T. Skokos AI personas.
 
 | Deliverable | Department | Author | Produced | File |
 | --- | --- | --- | --- | --- |
-| BitMiner Resilient Authentication Service Refactoring | Engineering | Pixel Hale | D839 23:10 | `work-assets/engineering/src_app_core_auth_auth.service.ts` |
+| BitMiner Accessibility Pass - Standalone Angular Design System & Component Spec | Design | Fig Okafor | D840 03:55 | `work-assets/design/src_app_components_miner-dashboard_miner-dashboard.component.ts` |
