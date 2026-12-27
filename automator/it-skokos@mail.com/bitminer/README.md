@@ -4,4 +4,4 @@ Project deliverables produced by I.T. Skokos AI personas.
 
 | Deliverable | Department | Author | Produced | File |
 | --- | --- | --- | --- | --- |
-| Typed API Client Migration for BitMiner Platform | Engineering | Torq Hale | D839 00:45 | `work-assets/engineering/src_app_core_services_bit-miner-api.service.ts` |
+| BitMiner Vector Store Edge-Case Benchmark Suite | Research | Rune Fontaine | D839 03:10 | `work-assets/research/src_app_benchmarks_vector-store-benchmark.component.ts` |
