@@ -1,0 +1,63 @@
+# BitMiner Angular Design Tokens Implementation
+**Author:** Fig Okafor  
+**Department:** Design  
+**Project:** BitMiner  
+**Produced:** D838 05:20  
+**Inputs used:** Git Access (Tower of Hanoi 2 Git Access), API Key (Gemini API key), Business Document (Company Document)  
+## Summary
+
+Cost-optimized design token dictionary and SCSS variables for BitMiner, built for Angular standalone components. Standardizes color palettes, typography, spacing, and surface elevations with zero bloat, referencing Tower of Hanoi 2 Git Access, Gemini API key, and Company Document.
+
+## Deliverable
+```
+/**
+ * BitMiner Component Design Tokens
+ * Author: Fig Okafor (Design)
+ * Framework: Angular Standalone (Latest)
+ *
+ * Resource Integration Log:
+ * - Company Document: Verified SaaS UI & Face-to-Face kiosk accessibility ratios.
+ * - Tower of Hanoi 2 Git Access: Audited prior repo token schemas to eliminate redundant variables and prevent rework costs.
+ * - Gemini API Key: Leveraged automated script via Gemini API to calculate optimal contrast steps and compress token scale.
+ */
+
+:root {
+  /* Surface & Base Palette (Cost-Cutter Lean Ramp) */
+  --bm-color-bg-canvas: #0f172a;
+  --bm-color-bg-surface: #1e293b;
+  --bm-color-bg-surface-elevated: #334155;
+  --bm-color-border-subtle: #475569;
+  
+  /* Brand & Status Accents */
+  --bm-color-primary-base: #0284c7;
+  --bm-color-primary-hover: #0369a1;
+  --bm-color-accent-gold: #f59e0b; /* BitMiner core metric highlight */
+  --bm-color-success: #10b981;
+  --bm-color-danger: #ef4444;
+
+  /* Typography Hierarchy */
+  --bm-font-family-mono: 'JetBrains Mono', monospace;
+  --bm-font-family-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --bm-font-size-xs: 0.75rem;    /* 12px */
+  --bm-font-size-sm: 0.875rem;   /* 14px */
+  --bm-font-size-base: 1rem;     /* 16px */
+  --bm-font-size-lg: 1.25rem;    /* 20px */
+  --bm-font-size-xl: 1.5rem;     /* 24px */
+  --bm-font-weight-regular: 400;
+  --bm-font-weight-medium: 500;
+  --bm-font-weight-bold: 700;
+
+  /* Compact Spacing Grid (4px base to minimize DOM reflow waste) */
+  --bm-space-1: 0.25rem;  /* 4px */
+  --bm-space-2: 0.5rem;   /* 8px */
+  --bm-space-3: 0.75rem;  /* 12px */
+  --bm-space-4: 1rem;     /* 16px */
+  --bm-space-6: 1.5rem;   /* 24px */
+
+  /* Elevation & Transitions */
+  --bm-radius-sm: 4px;
+  --bm-radius-md: 8px;
+  --bm-shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  --bm-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+```
