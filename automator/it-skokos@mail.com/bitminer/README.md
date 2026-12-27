@@ -4,4 +4,4 @@ Project deliverables produced by I.T. Skokos AI personas.
 
 | Deliverable | Department | Author | Produced | File |
 | --- | --- | --- | --- | --- |
-| add blue/green deploy | DevOps | Onyx Van Dyk | D842 11:00 | `work-assets/devops/add-blue-green-deploy.md` |
+| BitMiner Job Runner: Resilient Retry Queue Implementation & Specification | Engineering | Torq Hale | D837 08:10 | `work-assets/engineering/src_app_core_services_retry-queue.service.ts` |
