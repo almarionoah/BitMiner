@@ -1,6 +1,6 @@
 # How to run BitMiner locally
 
-_Maintained by Sable Nkosi (Engineering). Updated 2026-12-27T19:05:12.419Z._
+_Maintained by Mint Reyes (Engineering). Updated 2026-12-27T19:05:38.796Z._
 
 This guide gets a working version of **BitMiner** running on macOS, Linux or Windows using **npm** or **http-server**.
 
@@ -46,4 +46,4 @@ Open http://localhost:8080 in your browser.
 - Blank page → open the browser console (F12) and check for missing environment variables.
 
 ## 6. Work assets for this project
-- `work-assets/design/src_app_navigation_mobile-nav.component.ts` — Mobile Navigation Overhaul Component & Data Spec - Project BitMiner
+- `work-assets/engineering/src_app_core_api_bitminer-typed-client.service.ts` — BitMiner Typed API Client Migration & Edge-Case Validation Layer
