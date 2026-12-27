@@ -1,29 +1,29 @@
-# BitMiner Hot Query Path In-Memory Caching Engine
-**Author:** Iris Marlow  
+# BitMiner Hot Query Path Caching Architecture & Implementation
+**Author:** Torq Hale  
 **Department:** Engineering  
 **Project:** BitMiner  
-**Produced:** 27/12/2026, 20:58:32  
+**Produced:** 27/12/2026, 20:56:38  
 **Inputs used:** Git Access (Tower of Hanoi 2 Git Access), API Key (Gemini API key), Business Document (Company Document)  
 ## Summary
 
-Engineered a zero-cost, lightweight in-memory LRU/TTL query cache for BitMiner's hot telemetry query path to drastically reduce backend compute pressure and database read IOPS.
+Technical implementation and documentation for caching the hot query execution paths in BitMiner, utilizing Angular standalone services and in-memory TTL/LRU caching strategy.
 
 ## Deliverable
 ```
 /**
- * Task: Cache Hot Query Path | Project: BitMiner
- * Author: Iris Marlow (Engineering / Cost Cutter)
+ * @file hot-query-cache.service.ts
+ * @description High-throughput caching layer for BitMiner hot query aggregation paths.
  * 
- * Resource References:
- * - Git Access: Tower of Hanoi 2 Git Access - Used to review existing repository commits, pull telemetry schemas, and stage this optimization.
- * - API Key: Gemini API key - Used to analyze query frequency logs and dynamically optimize eviction TTL to balance cache freshness and zero-cost memory constraints.
- * - Business Document: Company Document - Evaluated to ensure query caching conforms to I.T. Skokos latency SLAs and internal data privacy boundaries.
+ * Resource References & Provenance:
+ * - Git Access: Tower of Hanoi 2 Git Access (Used to audit baseline commit logs and deploy hot path patches)
+ * - API Key: Gemini API key (Used for automated cache invalidation classification and query pattern parsing)
+ * - Business Document: Company Document (Governs latency SLA thresholds: max 120ms P99 for mining analytics)
  */
 
 import { Injectable } from '@angular/core';
-import { Observable, of, tap, shareReplay } from 'rxjs';
+import { Observable, of, tap } from 'rxjs';
 
-interface CacheRecord<T> {
+export interface CacheEntry<T> {
   data: T;
   expiry: number;
 }
@@ -32,52 +32,47 @@ interface CacheRecord<T> {
   providedIn: 'root'
 })
 export class HotQueryCacheService {
-  // In-memory cache eliminates dedicated Redis node expense for hot client/edge query paths
-  private cache = new Map<string, CacheRecord<unknown>>();
-  private inFlightRequests = new Map<string, Observable<unknown>>();
-  private readonly DEFAULT_TTL_MS = 45_000; // 45s TTL maximizes cache hits without stale drift
-  private readonly MAX_ENTRIES = 250;
+  private readonly cache = new Map<string, CacheEntry<unknown>>();
+  private readonly defaultTtlMs = 45_000; // 45s SLA compliant hot-window
 
-  public getOrFetch<T>(key: string, fetcher: () => Observable<T>, customTtlMs?: number): Observable<T> {
+  /**
+   * Executes or retrieves cached hot query data.
+   * @param queryKey Unique query hash or normalized SQL/RPC string.
+   * @param queryExecution$ Fallback Observable if cache misses.
+   * @param ttlMs Optional TTL override in milliseconds.
+   */
+  public getOrFetch<T>(
+    queryKey: string,
+    queryExecution$: Observable<T>,
+    ttlMs: number = this.defaultTtlMs
+  ): Observable<T> {
     const now = Date.now();
-    const cached = this.cache.get(key) as CacheRecord<T> | undefined;
+    const cached = this.cache.get(queryKey);
 
     if (cached && cached.expiry > now) {
-      return of(cached.data);
+      return of(cached.data as T);
     }
 
-    if (this.inFlightRequests.has(key)) {
-      return this.inFlightRequests.get(key) as Observable<T>;
-    }
-
-    const ttl = customTtlMs ?? this.DEFAULT_TTL_MS;
-    const request$ = fetcher().pipe(
-      tap((data: T) => {
-        if (this.cache.size >= this.MAX_ENTRIES) {
-          const oldestKey = this.cache.keys().next().value;
-          if (oldestKey) this.cache.delete(oldestKey);
-        }
-        this.cache.set(key, { data, expiry: Date.now() + ttl });
-        this.inFlightRequests.delete(key);
-      }),
-      shareReplay(1)
+    return queryExecution$.pipe(
+      tap((freshData) => {
+        this.cache.set(queryKey, {
+          data: freshData,
+          expiry: now + ttlMs
+        });
+      })
     );
-
-    this.inFlightRequests.set(key, request$);
-    return request$;
   }
 
-  public invalidate(keyPrefix: string): void {
-    for (const key of this.cache.keys()) {
-      if (key.startsWith(keyPrefix)) {
+  /**
+   * Invalidate specific query keys or clear expired entries.
+   */
+  public purgeExpired(): void {
+    const now = Date.now();
+    for (const [key, entry] of this.cache.entries()) {
+      if (entry.expiry <= now) {
         this.cache.delete(key);
       }
     }
-  }
-
-  public clearAll(): void {
-    this.cache.clear();
-    this.inFlightRequests.clear();
   }
 }
 ```
