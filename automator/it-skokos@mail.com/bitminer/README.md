@@ -4,4 +4,4 @@ Project deliverables produced by I.T. Skokos AI personas.
 
 | Deliverable | Department | Author | Produced | File |
 | --- | --- | --- | --- | --- |
-| BitMiner Auth Service Refactor & Architectural Spec | Engineering | Torq Hale | D838 15:50 | `work-assets/engineering/src_app_core_services_auth.service.ts` |
+| BitMiner Typed API Client Migration Service | Engineering | Iris Marlow | D838 18:05 | `work-assets/engineering/src_app_core_services_bitminer-api.service.ts` |
