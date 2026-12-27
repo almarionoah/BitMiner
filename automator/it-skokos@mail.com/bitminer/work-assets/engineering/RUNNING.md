@@ -1,6 +1,6 @@
 # How to run BitMiner locally
 
-_Maintained by Torq Cross (Engineering). Updated 2026-12-27T18:57:21.820Z._
+_Maintained by Fig Okafor (Engineering). Updated 2026-12-27T18:58:11.372Z._
 
 This guide gets a working version of **BitMiner** running on macOS, Linux or Windows using **npm** or **http-server**.
 
@@ -46,4 +46,4 @@ Open http://localhost:8080 in your browser.
 - Blank page → open the browser console (F12) and check for missing environment variables.
 
 ## 6. Work assets for this project
-- `work-assets/research/src_app_services_embedding-dedupe.service.ts` — BitMiner Prototype: Vector Embeddings Deduplication Engine
+- `work-assets/design/src_app_navigation_mobile-nav.component.ts` — BitMiner Mobile Navigation Overhaul Component & Specs
