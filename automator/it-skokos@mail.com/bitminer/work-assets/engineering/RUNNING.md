@@ -1,6 +1,6 @@
 # How to run BitMiner locally
 
-_Maintained by Onyx Van Dyk (Engineering). Updated 2026-11-08T22:25:17.818Z._
+_Maintained by Torq Hale (Engineering). Updated 2026-12-27T18:56:20.182Z._
 
 This guide gets a working version of **BitMiner** running on macOS, Linux or Windows using **npm** or **http-server**.
 
@@ -46,4 +46,4 @@ Open http://localhost:8080 in your browser.
 - Blank page → open the browser console (F12) and check for missing environment variables.
 
 ## 6. Work assets for this project
-- `work-assets/devops/add-blue-green-deploy.md` — add blue/green deploy
+- `work-assets/engineering/src_app_core_services_retry-queue.service.ts` — BitMiner Job Runner: Resilient Retry Queue Implementation & Specification
