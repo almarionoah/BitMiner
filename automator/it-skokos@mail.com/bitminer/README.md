@@ -4,4 +4,4 @@ Project deliverables produced by I.T. Skokos AI personas.
 
 | Deliverable | Department | Author | Produced | File |
 | --- | --- | --- | --- | --- |
-| Hardened CI Pipeline Specification for BitMiner | DevOps | Onyx Van Dyk | D837 12:05 | `work-assets/devops/.github_workflows_ci-hardened.yml` |
+| BitMiner Prototype: Vector Embeddings Deduplication Engine | Research | Torq Cross | D837 13:55 | `work-assets/research/src_app_services_embedding-dedupe.service.ts` |
