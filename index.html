@@ -3,10 +3,220 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BitMiner</title>
+    <title>BitMiner — Cryptographic Miner & Base64 Converter</title>
+    <meta name="description" content="Advanced Base64 Cryptographic Miner and Data Conversion Terminal with Live Feed processing." />
+    <meta name="theme-color" content="#0a0f1d" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <div id="app">BitMiner</div>
+    <div class="app-container">
+      <!-- Top Header with Linear Gradient Accents -->
+      <header class="app-header">
+        <div class="brand-group">
+          <div class="logo-icon" aria-hidden="true">⚡</div>
+          <div>
+            <h1 class="brand-title">BitMiner</h1>
+            <p class="brand-subtitle">Base64 Protocol Mining & Crypto Feed Terminal</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-pwa-install" class="btn btn-pwa hidden" aria-label="Install BitMiner PWA">
+            📲 Install App
+          </button>
+          <div class="node-status">
+            <span class="status-dot live" aria-hidden="true"></span>
+            <span id="node-status-text">Network Synced</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Navigation Menu: Mine and Convert -->
+      <nav class="app-nav" aria-label="Main Navigation">
+        <button id="tab-mine" class="nav-tab active" data-tab="mine">
+          <span class="tab-icon">⛏️</span> Mine
+        </button>
+        <button id="tab-convert" class="nav-tab" data-tab="convert">
+          <span class="tab-icon">🔄</span> Convert
+          <span id="badge-pending-blabs" class="badge">0</span>
+        </button>
+      </nav>
+
+      <!-- Metrics Overview Ribbon -->
+      <section class="metrics-ribbon" aria-label="Key Performance Indicators">
+        <div class="metric-card">
+          <span class="metric-label">Mined Blabs</span>
+          <span id="stat-total-blabs" class="metric-value">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Converted Output</span>
+          <span id="stat-converted-blabs" class="metric-value">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Hash Yield (SAT)</span>
+          <span id="stat-yield" class="metric-value">0.00000000</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Conversion Rate</span>
+          <span id="stat-rate" class="metric-value">1 Blab = 100 SAT</span>
+        </div>
+      </section>
+
+      <main class="main-grid">
+        <!-- TAB 1: MINE VIEW -->
+        <section id="view-mine" class="tab-view active" aria-labelledby="tab-mine">
+          <div class="panel card">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <h2 class="panel-title">Cryptographic Base64 Mining Engine</h2>
+                <p class="panel-desc">Auto-generates encrypted identity emails and key pairs into compound blab data units.</p>
+              </div>
+              <div class="panel-controls">
+                <button id="btn-toggle-mine" class="btn btn-primary">
+                  <span id="btn-mine-icon">▶</span> <span id="btn-mine-text">Start Mining</span>
+                </button>
+                <button id="btn-clear-mined" class="btn btn-secondary" title="Clear locally stored blabs">
+                  Clear Data
+                </button>
+                <button id="btn-export-json" class="btn btn-secondary" title="Download mined data as JSON">
+                  Export JSON
+                </button>
+              </div>
+            </div>
+
+            <div class="miner-telemetry-grid">
+              <div class="telemetry-box">
+                <span class="telemetry-label">Active Generator Email</span>
+                <code id="disp-active-email" class="telemetry-code">Standby...</code>
+              </div>
+              <div class="telemetry-box">
+                <span class="telemetry-label">Encrypted Email (Base64)</span>
+                <code id="disp-email-b64" class="telemetry-code">Standby...</code>
+              </div>
+              <div class="telemetry-box">
+                <span class="telemetry-label">Generated Base64 Key</span>
+                <code id="disp-key-b64" class="telemetry-code">Standby...</code>
+              </div>
+              <div class="telemetry-box highlight">
+                <span class="telemetry-label">Compound Base64 [blab]</span>
+                <code id="disp-compound-blab" class="telemetry-code">Standby...</code>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <div class="table-header-row">
+                <h3>Recently Mined Blabs Queue</h3>
+                <span id="mined-count-summary" class="subtext">0 items in registry</span>
+              </div>
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Timestamp</th>
+                      <th>Identity Base64</th>
+                      <th>Compound [blab]</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mined-items-tbody">
+                    <tr>
+                      <td colspan="5" class="empty-state-cell">No blabs mined yet. Click 'Start Mining' above.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: CONVERT VIEW -->
+        <section id="view-convert" class="tab-view" aria-labelledby="tab-convert">
+          <div class="panel card">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <h2 class="panel-title">Data Conversion & Terminal Processing</h2>
+                <p class="panel-desc">Convert mined base64 blab units into authenticated crypto yields with custom units and identity.</p>
+              </div>
+            </div>
+
+            <form id="convert-form" class="convert-form" onsubmit="return false;">
+              <div class="form-row">
+                <div class="form-group flex-2">
+                  <label for="miner-identity-email-input" class="form-label">
+                    Miner Identity Email <code>[miner_identity_email]</code>
+                  </label>
+                  <input
+                    type="email"
+                    id="miner-identity-email-input"
+                    class="form-input"
+                    placeholder="e.g. operator.core@bitminer.net"
+                    value="operator.genesis@bitminer.net"
+                    required
+                  />
+                  <span class="input-hint">Core variable identity bound to cryptographic settlement and receipt hash.</span>
+                </div>
+
+                <div class="form-group flex-1">
+                  <label for="app-user-selected-amount-input" class="form-label">
+                    Conversion Factor / Blab <code>[app_user_selected_amount]</code>
+                  </label>
+                  <input
+                    type="number"
+                    id="app-user-selected-amount-input"
+                    class="form-input"
+                    min="1"
+                    max="100000"
+                    step="1"
+                    value="250"
+                    required
+                  />
+                  <span class="input-hint">Satoshi units assigned per singular processed [blab].</span>
+                </div>
+              </div>
+
+              <div class="conversion-toggles">
+                <label class="toggle-label">
+                  <input type="checkbox" id="auto-convert-checkbox" class="toggle-input" checked />
+                  <span class="toggle-switch"></span>
+                  <span>Auto-Convert incoming mined blabs as data arrives</span>
+                </label>
+                <div class="action-buttons">
+                  <button id="btn-convert-all" class="btn btn-primary">
+                    ⚡ Convert Pending Blabs Now
+                  </button>
+                  <button id="btn-retry-failed" class="btn btn-secondary">
+                    🔁 Process Retry Queue
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- TERMINAL FEED (VISIBLE IN BOTH OR LIVE DOCKED) -->
+        <aside class="terminal-card card" aria-label="Live Conversion Terminal Feed">
+          <div class="terminal-header">
+            <div class="terminal-status">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span class="terminal-title">TERMINAL FEED :: STREAM OUTPUT</span>
+            </div>
+            <div class="terminal-actions">
+              <span id="terminal-queue-badge" class="queue-badge">Retry Queue: 0</span>
+              <button id="btn-clear-terminal" class="btn-ghost-sm" title="Clear terminal feed">Clear</button>
+            </div>
+          </div>
+          <div id="terminal-feed" class="terminal-body" role="log" aria-live="polite"></div>
+        </aside>
+      </main>
+
+      <footer class="app-footer">
+        <p>BitMiner Decentralized Protocol Engine &copy; 2026 I.T. Skokos. High Performance Base64 Cryptographic Pipeline.</p>
+      </footer>
+    </div>
+
     <script type="module" src="/main.js"></script>
   </body>
 </html>

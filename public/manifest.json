@@ -1,0 +1,16 @@
+{
+  "name": "BitMiner Cryptographic Miner & Converter",
+  "short_name": "BitMiner",
+  "description": "Base64 cryptographic protocol mining and automated token conversion terminal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#00f0ff",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23070b14' width='100' height='100' rx='20'/><path d='M50 15 L25 55 L45 55 L35 85 L75 45 L55 45 Z' fill='%2300f0ff'/></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
