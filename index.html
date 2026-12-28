@@ -3,10 +3,222 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BitMiner</title>
+    <meta name="theme-color" content="#0a0b1e" />
+    <meta name="description" content="BitMiner - Advanced Cryptocurrency Miner and Blab Conversion Terminal" />
+    <title>BitMiner | Crypto Mining & Conversion Terminal</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <div id="app">BitMiner</div>
+    <div id="app" class="app-container">
+      <!-- Top Header with Brand and Global Balance -->
+      <header class="app-header">
+        <div class="brand-wrapper">
+          <div class="brand-logo">
+            <span class="logo-glyph">⚡</span>
+          </div>
+          <div class="brand-meta">
+            <h1 class="brand-title">BitMiner</h1>
+            <span class="brand-subtitle">v1.4.0 Engine • Cryptographic Stream</span>
+          </div>
+        </div>
+
+        <div class="header-stats">
+          <div class="stat-badge">
+            <span class="stat-label">Mined Blabs</span>
+            <span id="header-mined-count" class="stat-val">0</span>
+          </div>
+          <div class="stat-badge highlight">
+            <span class="stat-label">Converted Yield</span>
+            <span id="header-converted-balance" class="stat-val">0.00000000 BTC</span>
+          </div>
+          <button id="btn-pwa-install" class="btn btn-pwa hidden" aria-label="Install BitMiner PWA">Install App</button>
+        </div>
+      </header>
+
+      <!-- Main Navigation Menu -->
+      <nav class="app-navigation" aria-label="Main Navigation">
+        <button id="nav-tab-mine" class="nav-item active" data-tab="mine">
+          <span class="nav-icon">⛏️</span>
+          <span class="nav-text">Mine</span>
+        </button>
+        <button id="nav-tab-convert" class="nav-item" data-tab="convert">
+          <span class="nav-icon">🔄</span>
+          <span class="nav-text">Convert</span>
+          <span id="nav-convert-badge" class="badge">0</span>
+        </button>
+      </nav>
+
+      <!-- Main Workspace -->
+      <main class="app-workspace">
+        <!-- View 1: Mine -->
+        <section id="view-mine" class="tab-view active">
+          <div class="panel-grid">
+            <div class="card gradient-card">
+              <div class="card-header">
+                <h2 class="card-title">Mining Node Rig</h2>
+                <span id="miner-status-pill" class="status-pill idle">Node Idle</span>
+              </div>
+              <p class="card-desc">
+                Automated base64 email generation & cryptographic key synthesis for raw blab production.
+              </p>
+              <div class="metrics-row">
+                <div class="metric-box">
+                  <span class="metric-title">Hashrate</span>
+                  <span id="metric-hashrate" class="metric-num">0.00 MH/s</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-title">Active Key-Pairs</span>
+                  <span id="metric-shares" class="metric-num">0</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-title">Blab Queue</span>
+                  <span id="metric-queue-size" class="metric-num">0</span>
+                </div>
+              </div>
+              <div class="controls-row">
+                <button id="btn-toggle-mine" class="btn btn-primary">
+                  <span class="btn-icon">▶</span> Start Mining
+                </button>
+                <button id="btn-clear-mined" class="btn btn-secondary">
+                  Reset Session
+                </button>
+              </div>
+            </div>
+
+            <div class="card telemetry-card">
+              <div class="card-header">
+                <h2 class="card-title">Live Hardware Telemetry</h2>
+                <span class="badge-pill">GPU Cluster A-01</span>
+              </div>
+              <div class="telemetry-items">
+                <div class="tele-item">
+                  <div class="tele-label"><span>Algorithm</span><span>SHA-256 / Base64-Blab</span></div>
+                  <div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div>
+                </div>
+                <div class="tele-item">
+                  <div class="tele-label"><span>Engine Intensity</span><span id="tele-intensity">Normal (1.0s)</span></div>
+                  <div class="progress-bar"><div id="tele-intensity-fill" class="progress-fill" style="width: 75%"></div></div>
+                </div>
+                <div class="tele-item">
+                  <div class="tele-label"><span>Network Difficulty</span><span>64.21 TH/s</span></div>
+                  <div class="progress-bar"><div class="progress-fill" style="width: 64%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 2: Convert -->
+        <section id="view-convert" class="tab-view hidden">
+          <div class="panel-grid">
+            <div class="card gradient-card">
+              <div class="card-header">
+                <h2 class="card-title">Conversion Processing Terminal</h2>
+                <span id="convert-status-pill" class="status-pill idle">Ready</span>
+              </div>
+              <p class="card-desc">
+                Transforms mined base64 blabs into verified digital asset credits using user identity and selected conversion rate.
+              </p>
+
+              <form id="conversion-form" class="conversion-form" onsubmit="return false;">
+                <div class="form-group">
+                  <label for="miner_identity_email" class="form-label">
+                    Miner Identity Email (<span class="var-tag">miner_identity_email</span>)
+                  </label>
+                  <input
+                    type="email"
+                    id="miner_identity_email"
+                    class="form-input"
+                    placeholder="e.g. satoshi@blockchain.network"
+                    required
+                  />
+                  <span class="form-hint">Identity address bound to cryptographic conversion signatures.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="app_user_selected_amount" class="form-label">
+                    Amount per Blab Conversion (<span class="var-tag">app_user_selected_amount</span>)
+                  </label>
+                  <div class="input-affix-wrapper">
+                    <input
+                      type="number"
+                      step="0.0001"
+                      min="0.0001"
+                      max="10"
+                      id="app_user_selected_amount"
+                      class="form-input"
+                      value="0.0025"
+                      required
+                    />
+                    <span class="input-affix">BTC</span>
+                  </div>
+                  <span class="form-hint">Fixed output amount allocated per verified [blab] packet.</span>
+                </div>
+
+                <div class="form-toggle-row">
+                  <label class="toggle-label" for="auto-convert-toggle">
+                    <input type="checkbox" id="auto-convert-toggle" class="toggle-checkbox" />
+                    <span class="toggle-switch"></span>
+                    <span class="toggle-text">Auto-Convert incoming mined Blabs</span>
+                  </label>
+                </div>
+
+                <div class="controls-row">
+                  <button id="btn-process-conversion" class="btn btn-primary" type="button">
+                    Convert Queued Blabs Now
+                  </button>
+                  <button id="btn-export-json" class="btn btn-secondary" type="button">
+                    Export Ledger JSON
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card telemetry-card">
+              <div class="card-header">
+                <h2 class="card-title">Conversion Vault Ledger</h2>
+                <span id="vault-processed-counter" class="badge-pill">0 Converted</span>
+              </div>
+              <div class="vault-summary">
+                <div class="vault-stat">
+                  <span class="vault-title">Selected Rate</span>
+                  <span id="vault-rate-display" class="vault-val">0.0025 BTC / blab</span>
+                </div>
+                <div class="vault-stat">
+                  <span class="vault-title">Registered Identity</span>
+                  <span id="vault-identity-display" class="vault-val text-truncate">Not Configured</span>
+                </div>
+                <div class="vault-stat">
+                  <span class="vault-title">Total Transmuted</span>
+                  <span id="vault-total-transmuted" class="vault-val highlight">0.00000000 BTC</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Global Shared Feed Terminal -->
+        <section class="feed-terminal-container">
+          <div class="terminal-header">
+            <div class="terminal-controls">
+              <span class="terminal-dot red"></span>
+              <span class="terminal-dot yellow"></span>
+              <span class="terminal-dot green"></span>
+              <span class="terminal-title">Mined Data & Conversion Stream Terminal</span>
+            </div>
+            <div class="terminal-actions">
+              <button id="btn-clear-terminal" class="terminal-btn" title="Clear Output Console">Clear</button>
+              <button id="btn-copy-terminal" class="terminal-btn" title="Copy Logs">Copy</button>
+            </div>
+          </div>
+          <div id="feed-terminal" class="feed-terminal" role="log" aria-live="polite">
+            <div class="terminal-line system">[SYSTEM] BitMiner v1.4.0 Engine loaded. Terminal stream online.</div>
+            <div class="terminal-line system">[STATUS] Ready. Select 'Mine' to auto-generate encrypted base64 pairs or 'Convert' to process data.</div>
+          </div>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/main.js"></script>
   </body>
 </html>
