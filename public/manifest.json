@@ -1,0 +1,21 @@
+{
+  "name": "BitMiner Cryptographic Suite",
+  "short_name": "BitMiner",
+  "description": "Real-time base64 cryptocurrency miner and blab conversion suite.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%236366f1' width='100' height='100' rx='20'/><text fill='%23ffffff' font-size='50' x='50' y='65' text-anchor='middle'>&#9874;</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%236366f1' width='100' height='100' rx='20'/><text fill='%23ffffff' font-size='50' x='50' y='65' text-anchor='middle'>&#9874;</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -3,10 +3,211 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BitMiner</title>
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="BitMiner - High performance web cryptocurrency mining and blab conversion suite." />
+    <title>BitMiner | Crypto Mining & Blab Conversion Terminal</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <div id="app">BitMiner</div>
+    <div id="app">
+      <!-- Top Navigation Header -->
+      <header class="app-header">
+        <div class="brand-wrapper">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" fill="url(#brand-grad)" stroke="none" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+              <defs>
+                <linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#818cf8" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>BitMiner<span class="status-dot online" title="Network Active"></span></h1>
+            <p class="subtitle">Base64 Protocol v4.8 &bull; Cryptographic Blab Engine</p>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="menu-tabs" role="tablist">
+          <button id="tab-mine" class="tab-btn active" role="tab" aria-selected="true" aria-controls="view-mine">
+            <span class="tab-icon">&#9874;</span> Mine
+          </button>
+          <button id="tab-convert" class="tab-btn" role="tab" aria-selected="false" aria-controls="view-convert">
+            <span class="tab-icon">&#10227;</span> Convert
+          </button>
+        </nav>
+      </header>
+
+      <!-- Metric Status Bar -->
+      <section class="metrics-bar" aria-label="Mining Statistics">
+        <div class="metric-card">
+          <span class="metric-label">Mined Blabs</span>
+          <span id="metric-mined-blabs" class="metric-value">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Unconverted Queue</span>
+          <span id="metric-unconverted-blabs" class="metric-value highlight-cyan">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Total Converted</span>
+          <span id="metric-total-converted" class="metric-value highlight-purple">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Mined Yield (BTC / Credits)</span>
+          <span id="metric-crypto-yield" class="metric-value highlight-green">0.00000000 BTC</span>
+        </div>
+      </section>
+
+      <!-- Main Workspace Container -->
+      <main class="workspace-container">
+        <!-- View: MINE -->
+        <section id="view-mine" class="tab-view active" role="tabpanel" aria-labelledby="tab-mine">
+          <div class="card gradient-card panel-controls">
+            <div class="card-header">
+              <h2>Cryptographic Mining Node</h2>
+              <span id="mining-badge" class="badge badge-idle">Engine Idle</span>
+            </div>
+            <p class="panel-desc">
+              Generates randomized valid email addresses in Base64 encoding and pairs them with an encrypted Base64 key payload to yield raw data <code>[blab]</code> packages.
+            </p>
+
+            <div class="control-actions">
+              <button id="btn-toggle-mine" class="btn btn-primary btn-glow">
+                <span class="btn-icon">&#9654;</span> Start Auto-Mining
+              </button>
+              <button id="btn-single-mine" class="btn btn-secondary">
+                Mine Single Blab
+              </button>
+              <div class="slider-group">
+                <label for="mine-speed">Rate: <span id="mine-speed-label">1.2s</span></label>
+                <input type="range" id="mine-speed" min="300" max="3000" step="100" value="1200" />
+              </div>
+            </div>
+
+            <!-- Current Mined Entity Display -->
+            <div class="latest-blab-preview">
+              <h3>Latest Mined Block Preview</h3>
+              <div class="kv-grid">
+                <div class="kv-item">
+                  <span class="k">Generated Email (Plain):</span>
+                  <span id="preview-plain-email" class="v">None yet</span>
+                </div>
+                <div class="kv-item">
+                  <span class="k">Base64 Encrypted Email:</span>
+                  <span id="preview-b64-email" class="v mono">--</span>
+                </div>
+                <div class="kv-item">
+                  <span class="k">Base64 Key Value:</span>
+                  <span id="preview-b64-key" class="v mono">--</span>
+                </div>
+                <div class="kv-item blab-highlight">
+                  <span class="k">Mined [blab] Payload:</span>
+                  <span id="preview-blab" class="v mono truncate">--</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View: CONVERT -->
+        <section id="view-convert" class="tab-view" role="tabpanel" aria-labelledby="tab-convert" hidden>
+          <div class="card gradient-card panel-controls">
+            <div class="card-header">
+              <h2>Blab Conversion Terminal</h2>
+              <span id="convert-badge" class="badge badge-ready">Conversion Ready</span>
+            </div>
+            <p class="panel-desc">
+              Transforms mined <code>[blab]</code> strings into verified crypto credits. The pipeline integrates <code>[blab]</code>, <code>[miner_identity_email]</code>, and <code>[app_user_selected_amount]</code> for verifiable conversion.
+            </p>
+
+            <form id="convert-form" class="convert-form" onsubmit="return false;">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="miner_identity_email">Miner Identity Email <span class="req">*</span></label>
+                  <input
+                    type="email"
+                    id="miner_identity_email"
+                    placeholder="miner@cryptovault.network"
+                    value="miner.master@bitminer.io"
+                    required
+                  />
+                  <small class="hint">Required core variable [miner_identity_email]</small>
+                </div>
+
+                <div class="form-field">
+                  <label for="app_user_selected_amount">Conversion Amount Per Blab <span class="req">*</span></label>
+                  <input
+                    type="number"
+                    id="app_user_selected_amount"
+                    min="1"
+                    max="1000"
+                    step="1"
+                    value="25"
+                    required
+                  />
+                  <small class="hint">Required core variable [app_user_selected_amount]</small>
+                </div>
+              </div>
+
+              <div class="conversion-options">
+                <label class="toggle-wrapper">
+                  <input type="checkbox" id="auto-convert-toggle" />
+                  <span class="toggle-slider"></span>
+                  <span class="toggle-text">Enable Auto-Convert on Population</span>
+                </label>
+                <span class="queue-summary">Available to convert: <strong id="lbl-queue-count">0</strong> blab(s)</span>
+              </div>
+
+              <div class="control-actions">
+                <button id="btn-process-convert" class="btn btn-primary btn-glow">
+                  Process Next Available Blab
+                </button>
+                <button id="btn-convert-all" class="btn btn-secondary">
+                  Convert Entire Queue
+                </button>
+                <button id="btn-export-json" class="btn btn-outline">
+                  Export Ledger JSON
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Feed Terminal (Always visible across both views for instant feedback) -->
+        <section class="feed-terminal-container" aria-label="Live Event Feed">
+          <div class="terminal-header">
+            <div class="terminal-title">
+              <span class="terminal-prompt">&gt;_</span>
+              <h3>Feed Terminal &bull; Automatic Output Stream</h3>
+            </div>
+            <div class="terminal-tools">
+              <button id="btn-clear-terminal" class="btn-sm" title="Clear Output">
+                Clear
+              </button>
+              <span id="terminal-line-count" class="line-counter">0 entries</span>
+            </div>
+          </div>
+          <div id="feed-terminal" class="feed-terminal" tabindex="0" role="log" aria-live="polite">
+            <div class="terminal-log-entry info">
+              <span class="log-timestamp">[SYSTEM INIT]</span>
+              <span class="log-msg">BitMiner Core initialized. Select 'Mine' to generate encrypted email blabs or 'Convert' to process ledger rewards.</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <p>BitMiner &bull; High Density Gradient Protocol &bull; PWA Ready</p>
+        <button id="btn-pwa-install" class="btn-pwa" hidden>Install BitMiner App</button>
+      </footer>
+    </div>
     <script type="module" src="/main.js"></script>
   </body>
 </html>
